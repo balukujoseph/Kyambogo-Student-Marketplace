@@ -1,0 +1,26 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+<div class="welcome-wrapper vh-100 d-flex align-items-center justify-content-center bg-light p-3">
+    <div class="text-center p-4 p-md-5 shadow-lg rounded bg-primary text-white" style="max-width: 380px; width: 100%;">
+        <h2 class="h5 fw-bold mb-3">Verify Your Email</h2>
+        <p class="small mb-4">A 6-digit code has been sent to your Kyambogo email. Check your terminal if testing locally.</p>
+
+        {% if message %}
+            <div class="alert alert-danger py-1 small">{{ message }}</div>
+        {% endif %}
+
+        <form action="{% url 'register' %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="verify_step" value="true">
+            <div class="form-group mb-3">
+                <input class="form-control text-center border-0 shadow-sm" 
+                       type="text" name="code" placeholder="Enter 6-digit code" required>
+            </div>
+            <button class="btn btn-light btn-sm w-100 fw-bold text-primary" type="submit">
+                Confirm & Create Account
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "auctions/layout.html" %}
+{% load static %}
+
+{% block body %}
+<div class="welcome-wrapper vh-100 d-flex align-items-center justify-content-center bg-light p-3">
+    
+    <div class="text-center p-4 p-md-5 shadow-lg rounded bg-primary text-white" 
+         style="max-width: 380px; width: 100%;">
+        
+        <div class="mb-3">
+            <img src="{% static 'auctions/images/kyambogo_logo.png' %}" 
+                 alt="Kyambogo Badge" 
+                 style="width: 60px; height: auto;">
+        </div>
+
+        <h2 class="h5 fw-bold mb-3">Login</h2>
+
+        {% if message %}
+            <div class="alert alert-danger py-1 small" role="alert">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        <form action="{% url 'login' %}" method="post">
+            {% csrf_token %}
+            <div class="form-group mb-2">
+                <input autofocus class="form-control form-control-sm text-center border-0 shadow-sm" 
+                       type="text" name="username" placeholder="Username" required>
+            </div>
+            <div class="form-group mb-3">
+                <input class="form-control form-control-sm text-center border-0 shadow-sm" 
+                       type="password" name="password" placeholder="Password" required>
+            </div>
+            
+            <button class="btn btn-light btn-sm w-100 fw-bold text-primary mb-3" type="submit">
+                Login
+            </button>
+        </form>
+
+        <div class="small opacity-75">
+            Don't have an account? 
+            <a href="{% url 'register' %}" class="text-white fw-bold text-decoration-underline">Register here</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h2 class="mb-4 text-primary">Post a New Campus Listing</h2>
+        
+        <div class="card shadow-sm p-4">
+            <form action="{% url 'create' %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="title">Item Name</label>
+                    <input type="text" name="title" class="form-control" placeholder="e.g. Scientific Calculator" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Category:</label>
+                    <select name="category" id="category" class-"form-control" required>
+                        <option value="" disabled selected> Select a Category</option>
+                        {% for category in categories %}
+                        <option value="{{ category.id }}">{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea name="description" class="form-control" rows="3" placeholder="Tell students about the item's condition..." required></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        <label for="price">Price (UGX)</label>
+                        <input type="number" name="price" class="form-control" placeholder="e.g. 50000" required>
+                    </div>
+                    <div class="col-md-6 form-group">
+                        <label for="location">Campus Pick-up Spot</label>
+                        <select name="location" class="form-control">
+                            {% for code, name in locations %}
+                                <option value="{{ code }}">{{ name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="whatsapp">WhatsApp Number</label>
+                    <input type="text" name="whatsapp" class="form-control" placeholder="e.g. 2567..." required>
+                    <small class="text-muted">Students will click a button to text you here.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="image_url">Upload Image:</label>
+                    <input type="file" name="image_url" class="form-control" accept="image/*" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block mt-3">List Item on Marketplace</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2 class="mb-4">Seller Management Dashboard</h2>
+    
+    <div class="row">
+        <div class="col-md-3">
+            <div class="list-group shadow-sm mb-4">
+                <div class="list-group-item bg-dark text-white text-center">
+                    <strong>Seller Profile</strong>
+                </div>
+                <div class="list-group-item">
+                    <small class="text-muted">Username:</small><br>
+                    {{ user.username }}
+                </div>
+                <div class="list-group-item">
+                    <small class="text-muted">Member Since:</small><br>
+                    {{ user.date_joined|date:"M Y" }}
+                </div>
+                <a href="{% url 'create' %}" class="list-group-item list-group-item-action list-group-item-primary text-center">
+                    <strong>+ Post New Item</strong>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Your Marketplace Items</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Item Details</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in listings %}
+                            <tr>
+                                <td>
+                                    <strong>{{ item.title }}</strong><br>
+                                    <small class="text-muted">{{ item.category.name }}</small>
+                                </td>
+                                <td>UGX {{ item.price }}</td>
+                                <td>
+                                    {% if item.is_sold %}
+                                        <span class="badge badge-secondary">Sold</span>
+                                    {% else %}
+                                        <span class="badge badge-success">Available</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <a href="{% url 'listing' item.id %}" class="btn btn-sm btn-info">View</a>
+                                        
+                                        {% if not item.is_sold %}
+                                            <form action="{% url 'mark_as_sold' item.id %}" method="post" class="d-inline">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Mark this as sold?')">Sold</button>
+                                            </form>
+                                        {% endif %}
+
+                                        <form action="{% url 'delete_listing' item.id %}" method="post" class="d-inline">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this listing forever?')">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center py-4 text-muted">
+                                    You haven't posted any items yet.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

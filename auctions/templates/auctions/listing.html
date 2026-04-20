@@ -1,0 +1,33 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+
+{% if user.is_authenticated %}
+    {% if user == product.seller %}
+        <div class="alert alert-info">
+            <strong>This is your listing.</strong>
+            <a href="{% url 'dashboard' %}" class="btn btn-sm btn-outline-info ml-2">Manage in Dashboard</a>
+        </div>
+    {% else %}
+        <a href="whatsapp://send?phone={{ product.whatsapp_number|cut:' ' }}&text={{ 'Hi, I am a Kyambogoo Student interested in '}}{{ product.title | urlencode }}." class="btn btn-success btn-lg btn-block"
+        target="_blank"
+        >
+            Contact Seller via WhatsApp
+        </a>
+    {% endif %}
+{% endif %}
+    <div class="container mt-5">
+        <h2>{{ product.title }}</h2>
+        <img src="{{ product.image_url.url }}" style="max-width: 400px;">
+        <p>{{ product.description }}</p>
+        <h3><strong>Price:</strong> UGX {{ product.price }}</h3>
+        <p><strong>Location:</strong> {{ product.location }}</p>
+        <p class="mt-3">
+            <p><strong>Seller:</strong> {{ product.seller.username }}</p>
+           <strong>Contact Seller:</strong><br>
+           <a href="whatsapp://send?phone={{ product.whatsapp_number|cut:' ' }}&text={{ 'Hi, I am a Kyambogoo Student interested in '}}{{ product.title | urlencode }}." target="_blank" class="btn btn-success mt-2">
+               <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+        </p>
+    </div>
+{% endblock %}

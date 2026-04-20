@@ -1,0 +1,57 @@
+{% extends "auctions/layout.html" %}
+{% load static %}
+
+{% block body %}
+<div class="welcome-fixed-overlay vh-100 d-flex align-items-center justify-content-center p-3">
+    
+    <div class="text-center bg-primary text-white p-4 rounded shadow-lg" style="max-width: 480px; width: 100%;">
+        
+        <div class="mb-3">
+            <img src="{% static 'auctions/images/kyambogo_logo.png' %}" 
+                 alt="Kyambogo University Badge" 
+                 class="img-fluid"
+                 style="width: 70px; height: auto;">
+        </div>
+
+        <h2 class="h4 fw-bold mb-3">Kyambogo Marketplace</h2>
+
+        <div class="d-flex justify-content-around mb-4 bg-white p-3 rounded shadow-sm">
+            <div class="text-dark">
+                <img src="{% static 'auctions/images/laptop.png' %}" alt="Laptop" style="width: 60px; height: 60px; object-fit: contain;" class="mb-1">
+                <div style="font-size: 0.65rem;" class="fw-bold">Electronics</div>
+            </div>
+            <div class="text-dark">
+                <img src="{% static 'auctions/images/suit.png' %}" alt="Books" style="width: 60px; height: 60px; object-fit: contain;" class="mb-1">
+                <div style="font-size: 0.65rem;" class="fw-bold">Guy's wardrobe</div>
+            </div>
+            <div class="text-dark">
+                <img src="{% static 'auctions/images/shoes.png' %}" alt="Shoes" style="width: 60px; height: 60px; object-fit: contain;" class="mb-1">
+                <div style="font-size: 0.65rem;" class="fw-bold">Fashion</div>
+            </div>
+            <div class="text-dark">
+                <img src="{% static 'auctions/images/read.png' %}" alt="Shoes" style="width: 60px; height: 60px; object-fit: contain;" class="mb-1">
+                <div style="font-size: 0.65rem;" class="fw-bold">Houseware</div>
+            </div>
+        </div>
+
+        <p class="small mb-4 opacity-75">
+            Buy, sell, and trade with fellow students and staff instantly.
+        </p>
+        
+        <div class="d-grid gap-2 col-10 mx-auto">
+            {% if user.is_authenticated %}
+                <a href="{% url 'index' %}" class="btn btn-light btn-sm py-2 shadow-sm fw-bold">
+                    Enter Marketplace
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-light btn-sm py-2 shadow-sm fw-bold">
+                    Login to Enter Market
+                </a>
+                <a href="{% url 'register' %}" class="btn btn-outline-light btn-sm py-2">
+                    Create Account
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

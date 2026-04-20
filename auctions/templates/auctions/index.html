@@ -1,0 +1,36 @@
+
+{% extends "auctions/layout.html" %}
+{% load static %}
+
+{% block body %}
+    <h2 class="my-4">Active Listings</h2>
+    <div class="row">
+        {% for listing in listings %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100">
+                {% if listing.image_url %}
+                <img src="{{ listing.image_url.url }}" class="card-img-top" alt="{{ listing.title }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                <img src="{% static 'auctions/airtel_logo.png' %}" class="card-img-top" >
+                {% endif %}
+
+                <div class="card-body">
+                    <h4 class="card-title">{{ listing.title }}</h4>
+                    <h5 class="text-primary">UGX {{ listing.price }}</h5>
+                    <p class="card-text text-muted">{{ listing.description | truncatewords:20 }}</p>
+
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a href="{% url 'listing' listing.id %}" class="btn btn-primary btn-block">Details</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                No active listings available now.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

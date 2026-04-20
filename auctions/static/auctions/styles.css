@@ -1,0 +1,105 @@
+html, body{ height: 100%; }
+body{ 
+    display: flex; 
+    flex-direction: column; 
+    padding-top: 150px;
+}
+body:not(.p-0){
+    padding-top:150px;
+}
+.footer {
+    margin-top: auto;
+}
+
+.hide-alert:checked + .alert {
+    display: none;
+}
+
+.card {
+    transition: transform 0.2s;
+    border: none;
+}
+
+.card:hover{
+    transform: translateY(-5px);
+}
+
+.nav.overflow-auto {
+    white-space: nowrap;
+    display: flex;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iPhones */
+}
+
+.nav.overflow-auto::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for a cleaner look */
+}
+
+.nav-link:hover {
+    color: #007bff !important; /* KYU blue hover effect */
+}
+
+.nav.flex-nowrap{
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.nav.overflow-auto::-webkit-scrollbar{
+    display: none;
+}
+
+.nav.overflow-auto{
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Base settings for all devices */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Default padding for mobile (usually taller bars) */
+    padding-top: 120px; 
+}
+
+/* Adjustments for larger screens (Tablets/Desktops) */
+@media (min-width: 992px) {
+    body {
+        /* Desktop navbars are usually shorter/more compact */
+        padding-top: 110px; 
+    }
+}
+
+/* The Horizontal Scroll "Touch" Compatibility */
+.no-scrollbar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch; /* Smooth swiping on iOS/Android */
+    scroll-snap-type: x mandatory; /* Makes items 'snap' into place when scrolling */
+}
+
+.no-scrollbar .nav-item {
+    scroll-snap-align: start;
+}
+
+/* This targets the welcome screen specifically */
+.welcome-wrapper {
+    position: fixed; /* Fixes it to the screen */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999; /* Ensures it stays on top of navbars */
+    background-color: #f8f9fa; /* The light grey outside the blue box */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Force body to stop scrolling when the welcome page is active */
+body:has(.welcome-wrapper) {
+    overflow: hidden !important;
+    padding-top: 0 !important;
+}
